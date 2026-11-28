@@ -12,7 +12,7 @@ Aurora Play started with my own idea for a player I’d enjoy using. I came into
 | --- | --- | --- |
 | Windows 11, x64 | `Aurora-Play-0.2.3-Windows-x64-Preview.zip` | Extract the ZIP, add the pinned playback components, then open `Player.exe`. See [Windows setup](WINDOWS-SETUP.md). |
 | Android 11 or newer | `Aurora-Play-1.0.0-Android.apk` | Install the signed APK on your device. |
-| iOS and iPadOS 17 or newer | `Aurora-Play-1.0.0-iOS-unsigned.ipa` | Sign and provision the IPA before installing on an iPhone or iPad. |
+| iOS and iPadOS 17 or newer | `Aurora-Play-1.1.0-iOS-unsigned.ipa` | Import the unsigned IPA in AltStore Classic or sign it with your own provisioning setup. |
 
 Get the packages from [GitHub Releases](https://github.com/sifat1725/Aurora-Play/releases).
 
@@ -20,7 +20,7 @@ Get the packages from [GitHub Releases](https://github.com/sifat1725/Aurora-Play
 
 - **Windows** plays local media, direct HTTPS links, and supported YouTube videos. It has hardware decoding with software fallback, a playback queue, M3U playlists, resume positions, audio and subtitle tracks, and a quality menu for YouTube. Press **F11** for fullscreen and **Z** to switch between Fit and Fill. Tap **Space** or click the picture to play or pause. Hold either for temporary **2×** speed.
 - **Android** has a searchable local video library, recently played items, saved playlists, M3U import and export, and streaming settings. Playback includes adaptive HLS and DASH, resolution choices for supported online videos, audio and subtitle tracks, picture-in-picture, background playback on the primary engine, and touch-to-hold **2×** speed. Google Cast is included for compatible media and receivers.
-- **iOS and iPadOS** have Home, Playlists, and Settings, a searchable library from Files and Photos, and recent playback with resume. The native player supports direct HTTPS media and adaptive HLS, plus AirPlay and Picture in Picture on compatible media and devices. YouTube uses its official embedded player and depends on what YouTube allows each video to do.
+- **iOS and iPadOS** have Home, Playlists, and Settings, a searchable library from Files and Photos, and recent playback with resume. The fullscreen player uses VideoLAN libVLC for local files and direct HTTPS streams, including adaptive HLS and DASH. Controls include Fit and Fill, rotation, audio and subtitle selection, and a control lock. Audio can continue in the background and play through a system audio route. YouTube uses its official embedded player with a handoff when YouTube requires verification or limits embedding.
 
 These are preview builds. The Windows executable is unsigned. Online playback varies by link, region, and connection. I verified Android playback with local MP4 and AVI files, HLS, YouTube, and Dailymotion on an Android 15 emulator. The Vimeo sample did not resolve on that emulator, and Cast still needs physical receiver testing.
 

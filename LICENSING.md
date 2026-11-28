@@ -15,4 +15,4 @@ The Windows preview ZIP contains Aurora Play and its self-contained .NET runtime
 
 ## iOS preview
 
-The iOS preview source and build instructions are in the [iOS source archive](Aurora-Play-iOS-Source.zip). The IPA uses Apple system frameworks and includes no third-party playback engine. YouTube playback loads the official player on demand and is subject to [YouTube’s terms](https://www.youtube.com/t/terms) and [Google’s privacy policy](https://policies.google.com/privacy).
+The iOS preview source and build instructions are in the [iOS source archive](Aurora-Play-iOS-Source.zip). The IPA links [MobileVLCKit 3.7.5](https://download.videolan.org/cocoapods/prod/MobileVLCKit-3.7.5-a213fd11-6de05adc.tar.xz) and includes its license. Extract the iOS source archive and open its README for links to the corresponding VLCKit and VLC sources and instructions to relink the app with a compatible rebuilt framework. YouTube playback loads the official player on demand and is subject to [YouTube’s terms](https://www.youtube.com/t/terms) and [Google’s privacy policy](https://policies.google.com/privacy).
