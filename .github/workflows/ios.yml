@@ -1,0 +1,46 @@
+name: Build Aurora Play iOS IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unsigned-ipa:
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - name: Check out source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Build unsigned iOS IPA and check simulator startup
+        shell: bash
+        run: |
+          source_dir=ios
+          if [[ ! -f "$source_dir/Scripts/build-ios.sh" ]]; then
+            source_dir="$RUNNER_TEMP/aurora-ios-source"
+            mkdir -p "$source_dir"
+            unzip -q Aurora-Play-iOS-Source.zip -d "$source_dir"
+          fi
+          bash "$source_dir/Scripts/build-ios.sh" --smoke-simulator
+          mkdir -p "$RUNNER_TEMP/aurora-ios-preview"
+          cp "$source_dir"/dist/*.ipa "$source_dir"/dist/*.ipa.sha256 \
+            "$source_dir"/dist/Aurora-Play-iOS-simulator.png "$RUNNER_TEMP/aurora-ios-preview/"
+
+      - name: Upload IPA, SHA-256, and simulator screenshot
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: Aurora-Play-iOS-unsigned
+          path: ${{ runner.temp }}/aurora-ios-preview/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
