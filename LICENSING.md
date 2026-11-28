@@ -1,6 +1,6 @@
 # Licensing
 
-The Android app source is distributed under GNU GPL version 3 (see `android/LICENSE` in the source archive). Both projects are included in the [source archive](Aurora-Play-Source.zip). Extract it to find the source paths and notice files listed below. Third-party components retain their respective licenses.
+The Android app source is distributed under GNU GPL version 3 (see `android/LICENSE` in the source archive). The Windows and Android projects are included in the [source archive](Aurora-Play-Source.zip). Extract it to find the source paths and notice files listed below. Third-party components retain their respective licenses.
 
 ## Android preview
 
@@ -12,3 +12,7 @@ The Android app source is distributed under GNU GPL version 3 (see `android/LICE
 ## Windows preview
 
 The Windows preview ZIP contains Aurora Play and its self-contained .NET runtime with the .NET license and third-party notices. The setup script fetches the separate, pinned libmpv, yt-dlp, and Deno files directly from their upstream release pages. See [Windows component versions, links, and checksums](WINDOWS-SETUP.md) and the full dependency notices in `windows/THIRD-PARTY.md`.
+
+## iOS preview
+
+The iOS preview source and build instructions are in the [iOS source archive](Aurora-Play-iOS-Source.zip). The IPA uses Apple system frameworks and includes no third-party playback engine. YouTube playback loads the official player on demand and is subject to [YouTube’s terms](https://www.youtube.com/t/terms) and [Google’s privacy policy](https://policies.google.com/privacy).
